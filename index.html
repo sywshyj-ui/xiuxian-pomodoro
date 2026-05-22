@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>修真录 · 番茄钟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ice-50:#F8FBFF;
+  --ice-100:#EFF6FF;
+  --ice-200:#DBEAFE;
+  --ice-300:#BFDBFE;
+  --ice-400:#93C5FD;
+  --sapphire:#3B82F6;
+  --sapphire-deep:#1E40AF;
+  --sakura:#FBB1CB;
+  --sakura-deep:#F472B6;
+  --mint:#A7F3D0;
+  --mint-deep:#34D399;
+  --gold:#FCD34D;
+  --plum:#A78BFA;
+  --ink:#0F172A;
+  --slate:#475569;
+  --slate-light:#94A3B8;
+  --glass:rgba(255,255,255,0.58);
+  --glass-strong:rgba(255,255,255,0.78);
+  --glass-edge:rgba(255,255,255,0.9);
+  --shadow-sm:0 4px 16px rgba(59,130,246,0.08);
+  --shadow:0 12px 40px rgba(59,130,246,0.12);
+  --shadow-lg:0 24px 60px rgba(59,130,246,0.18);
+  --r-sm:12px;
+  --r:20px;
+  --r-lg:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 10% -10%, #E0F2FE 0%, transparent 50%),
+    radial-gradient(900px 600px at 120% 20%, #FCE7F3 0%, transparent 55%),
+    radial-gradient(800px 800px at 50% 120%, #DBEAFE 0%, transparent 60%),
+    linear-gradient(180deg,#F0F9FF 0%,#EFF6FF 40%,#DBEAFE 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.1  0 0 0 0 0.2  0 0 0 0.08 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  opacity:0.5;pointer-events:none;z-index:0;mix-blend-mode:multiply;
+}
+
+/* ============ PARTICLES ============ */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake,.petal{position:absolute;top:-40px;opacity:0;animation:fall linear infinite}
+.flake{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(219,234,254,0.4) 60%,transparent 100%);box-shadow:0 0 6px rgba(147,197,253,0.6)}
+.petal{
+  width:14px;height:10px;
+  background:linear-gradient(135deg,#FBB1CB 0%,#F9A8D4 50%,#F472B6 100%);
+  border-radius:14px 2px 14px 2px;
+  filter:drop-shadow(0 2px 4px rgba(244,114,182,0.3));
+}
+@keyframes fall{
+  0%{transform:translateY(-40px) rotate(0deg);opacity:0}
+  10%{opacity:0.8}
+  90%{opacity:0.6}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* ============ LAYOUT ============ */
+.wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:32px 28px 80px}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;margin-bottom:32px;padding:16px 28px;
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-edge);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(135deg,var(--sapphire) 0%,var(--plum) 100%);
+  display:grid;place-items:center;color:#fff;
+  font-family:'ZCOOL XiaoWei',serif;font-size:24px;font-weight:900;
+  box-shadow:0 8px 20px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+  position:relative;overflow:hidden;
+}
+.brand-mark::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,0.4) 0%,transparent 60%)}
+.brand-name{font-family:'ZCOOL XiaoWei','Noto Serif SC',serif;font-size:22px;font-weight:600;letter-spacing:2px}
+.brand-sub{font-size:11px;color:var(--slate);letter-spacing:3px;text-transform:uppercase;margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.now-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(167,243,208,0.35) 0%,rgba(110,231,183,0.25) 100%);
+  border:1px solid rgba(52,211,153,0.4);
+  font-size:13px;color:#065F46;font-weight:500;
+}
+.now-chip .dot{width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.score-chip{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  background:linear-gradient(135deg,#FEF3C7 0%,#FDE68A 100%);
+  border:1px solid #F59E0B;
+  font-size:13px;color:#78350F;font-weight:600;
+}
+
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-bottom:24px}
+@media (max-width:980px){.hero{grid-template-columns:1fr}}
+
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-edge);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 50%);pointer-events:none}
+
+.card-head{display:flex;align-items:flex-end;justify-content:space-between;padding:24px 28px 4px;position:relative;z-index:1}
+.card-tag{font-size:10px;letter-spacing:3px;color:var(--slate-light);font-weight:600;text-transform:uppercase}
+.card-title{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;color:var(--ink);margin-top:2px;letter-spacing:1.5px}
+.card-deco{display:flex;gap:4px;align-items:center}
+.card-deco span{display:block;width:5px;height:5px;border-radius:50%;background:var(--sapphire);opacity:0.4}
+.card-deco span:nth-child(2){opacity:0.7}
+.card-deco span:nth-child(3){opacity:1;background:var(--sakura-deep)}
+
+/* timer */
+.timer-card{padding-bottom:28px}
+.timer-body{padding:8px 28px 0;display:flex;align-items:center;gap:32px;position:relative;z-index:1}
+@media (max-width:760px){.timer-body{flex-direction:column}}
+
+.ring-wrap{position:relative;width:280px;height:280px;flex-shrink:0}
+.ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(191,219,254,0.5);stroke-width:8}
+.ring-bg-outer{fill:none;stroke:rgba(191,219,254,0.3);stroke-width:1.5;stroke-dasharray:4 6}
+.ring-fg{
+  fill:none;stroke:url(#ringGrad);
+  stroke-width:10;stroke-linecap:round;
+  filter:drop-shadow(0 0 12px rgba(59,130,246,0.4));
+  transition:stroke-dashoffset 0.6s ease;
+}
+.ring-deco{position:absolute;inset:0;animation:rot 60s linear infinite;pointer-events:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{
+  font-family:'Inter',sans-serif;font-size:60px;font-weight:700;letter-spacing:-2px;color:var(--ink);
+  display:flex;align-items:baseline;gap:2px;
+  text-shadow:0 2px 12px rgba(59,130,246,0.15);
+}
+.time .colon{color:var(--sapphire);animation:blink 1s infinite;margin:0 4px}
+@keyframes blink{50%{opacity:0.3}}
+.phase{margin-top:6px;font-family:'Noto Serif SC',serif;font-size:13px;letter-spacing:6px;color:var(--slate);font-weight:600}
+.phase-en{font-size:9px;letter-spacing:3px;color:var(--slate-light);margin-top:2px;text-transform:uppercase}
+
+.timer-right{flex:1;display:flex;flex-direction:column;gap:18px}
+.spin-row{display:flex;gap:14px}
+.spin{flex:1;background:rgba(255,255,255,0.5);border:1px solid rgba(147,197,253,0.4);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.spin-label{font-size:12px;color:var(--slate);font-weight:500;letter-spacing:1px}
+.spin-val{display:flex;align-items:baseline;gap:4px}
+.spin input{width:50px;border:0;background:transparent;font-family:'Inter',sans-serif;font-size:22px;font-weight:700;color:var(--ink);text-align:center;outline:none}
+.spin-unit{font-size:11px;color:var(--slate-light);font-weight:500}
+
+.btn-row{display:flex;gap:10px}
+.btn{flex:1;padding:14px 16px;border:0;cursor:pointer;font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;letter-spacing:4px;border-radius:var(--r);transition:all 0.2s;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--sapphire) 0%,var(--plum) 100%);color:#fff;box-shadow:0 8px 20px rgba(59,130,246,0.35),inset 0 1px 0 rgba(255,255,255,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(59,130,246,0.45)}
+.btn-ghost{background:rgba(255,255,255,0.6);color:var(--slate);border:1px solid rgba(147,197,253,0.5)}
+.btn-ghost:hover{background:rgba(255,255,255,0.8);color:var(--ink)}
+.btn-danger{background:linear-gradient(135deg,#FECACA 0%,#FBB1CB 100%);color:#9F1239}
+.btn-danger:hover{background:linear-gradient(135deg,#FCA5A5 0%,#F472B6 100%)}
+
+/* realm */
+.realm-card{padding-bottom:24px}
+.realm-body{padding:8px 28px 0;position:relative;z-index:1}
+.realm-name{
+  font-family:'ZCOOL XiaoWei','Noto Serif SC',serif;font-size:34px;font-weight:600;color:var(--ink);
+  letter-spacing:4px;line-height:1.2;
+  background:linear-gradient(180deg,var(--ink) 0%,var(--sapphire-deep) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.realm-en{font-size:11px;color:var(--slate-light);letter-spacing:4px;margin-top:4px;text-transform:uppercase}
+.realm-bar-wrap{margin-top:18px}
+.realm-bar-info{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.realm-bar-info .label{font-size:11px;color:var(--slate);letter-spacing:2px}
+.realm-bar-info .next{font-size:13px;color:var(--sapphire);font-weight:600}
+.realm-bar{height:10px;border-radius:999px;background:rgba(219,234,254,0.6);overflow:hidden;position:relative}
+.realm-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--sapphire) 0%,var(--plum) 50%,var(--sakura-deep) 100%);
+  border-radius:999px;box-shadow:0 0 12px rgba(99,102,241,0.5);
+  transition:width 0.8s;position:relative;
+}
+.realm-bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.5) 50%,transparent 100%);animation:shine 2.5s linear infinite}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.realm-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.stat{background:linear-gradient(135deg,rgba(255,255,255,0.7) 0%,rgba(219,234,254,0.4) 100%);border:1px solid rgba(147,197,253,0.4);border-radius:var(--r);padding:14px 18px}
+.stat-num{font-family:'Inter',sans-serif;font-size:32px;font-weight:700;color:var(--ink);line-height:1}
+.stat-label{font-size:11px;color:var(--slate);letter-spacing:3px;margin-top:6px}
+
+/* characters */
+.char-section{margin:24px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;padding:0 8px}
+.section-tag{font-size:10px;letter-spacing:3px;color:var(--slate);font-weight:600;text-transform:uppercase}
+.section-title{font-family:'Noto Serif SC',serif;font-size:24px;font-weight:700;color:var(--ink);letter-spacing:3px;margin-top:2px}
+.section-aux{font-size:12px;color:var(--slate-light)}
+
+.char-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media (max-width:1100px){.char-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.char-grid{grid-template-columns:repeat(2,1fr)}}
+
+.char{
+  background:var(--glass-strong);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-edge);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:all 0.3s cubic-bezier(.22,1,.36,1);
+  cursor:pointer;position:relative;display:flex;flex-direction:column;
+}
+.char:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--sapphire)}
+.char-img-wrap{position:relative;aspect-ratio:3/4;background:linear-gradient(180deg,#E0F2FE 0%,#DBEAFE 100%);overflow:hidden}
+.char-img{width:100%;height:100%;object-fit:cover;display:block}
+.char-svg{width:100%;height:100%;display:block}
+.char-badge{
+  position:absolute;top:10px;right:10px;
+  padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);
+  font-size:9px;font-weight:700;letter-spacing:2px;color:var(--ink);
+  border:1px solid rgba(255,255,255,0.9);box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.char-badge.legend{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#78350F}
+.char-badge.epic{background:linear-gradient(135deg,#A78BFA,#7C3AED);color:#fff}
+.char-badge.rare{background:linear-gradient(135deg,#93C5FD,#3B82F6);color:#fff}
+.char-tag-icon{
+  position:absolute;top:10px;left:10px;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(15,23,42,0.75);backdrop-filter:blur(8px);
+  display:grid;place-items:center;font-size:14px;color:#fff;
+}
+.char-info{padding:12px 14px 14px}
+.char-name{font-family:'ZCOOL XiaoWei','Noto Serif SC',serif;font-size:18px;font-weight:600;color:var(--ink);letter-spacing:2px}
+.char-title{font-size:11px;color:var(--slate);margin-top:4px;letter-spacing:1px}
+
+/* tri */
+.tri{display:grid;grid-template-columns:1.1fr 1.1fr 1.3fr;gap:24px;margin-top:24px}
+@media (max-width:1080px){.tri{grid-template-columns:1fr}}
+
+.amb-body{padding:8px 24px 24px;position:relative;z-index:1}
+.amb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.amb-chip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,0.55);border:1px solid rgba(191,219,254,0.55);cursor:pointer;transition:all 0.2s;position:relative}
+.amb-chip:hover{background:rgba(255,255,255,0.85);border-color:var(--sapphire)}
+.amb-chip.on{background:linear-gradient(135deg,rgba(167,243,208,0.4) 0%,rgba(110,231,183,0.3) 100%);border-color:var(--mint-deep);box-shadow:0 4px 12px rgba(52,211,153,0.2)}
+.amb-chip.on::before{content:"";position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--mint-deep);box-shadow:0 0 8px var(--mint-deep);animation:pulse 1.4s infinite}
+.amb-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:linear-gradient(135deg,#fff 0%,#EFF6FF 100%);border:1px solid rgba(147,197,253,0.5);flex-shrink:0}
+.amb-name{font-size:13px;color:var(--ink);font-weight:500;letter-spacing:1px}
+.amb-en{font-size:9px;color:var(--slate-light);letter-spacing:1px;margin-top:1px}
+
+.music-body{padding:8px 24px 24px;position:relative;z-index:1}
+.vinyl-area{display:flex;align-items:center;gap:18px;margin-top:6px}
+.vinyl{
+  width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle at center,var(--sapphire) 0%,var(--sapphire) 18%,#fff 18.5%,#fff 22%,#1E293B 22.5%,#0F172A 100%);
+  position:relative;flex-shrink:0;
+  box-shadow:0 8px 20px rgba(15,23,42,0.25), inset 0 0 20px rgba(0,0,0,0.4);
+  animation:spin 8s linear infinite;animation-play-state:paused;
+}
+.vinyl.playing{animation-play-state:running}
+.vinyl::before{content:"";position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 30%,#94A3B8 100%);transform:translate(-50%,-50%)}
+.vinyl::after{content:"";position:absolute;inset:14px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0,transparent 3px,rgba(255,255,255,0.05) 3.5px,transparent 4px);pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{flex:1;min-width:0}
+.track-title{font-family:'ZCOOL XiaoWei',serif;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:1px}
+.track-sub{font-size:11px;color:var(--slate);margin-top:4px}
+.player-row{display:flex;gap:10px;margin-top:14px;justify-content:center}
+.player-btn{width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,0.7);color:var(--ink);display:grid;place-items:center;transition:all 0.2s;font-size:14px;border:1px solid rgba(147,197,253,0.4)}
+.player-btn:hover{background:#fff;color:var(--sapphire);transform:scale(1.08)}
+.player-btn.main{width:48px;height:48px;font-size:16px;background:linear-gradient(135deg,var(--sapphire) 0%,var(--plum) 100%);color:#fff;border:0;box-shadow:0 8px 16px rgba(99,102,241,0.4)}
+.player-btn.main:hover{transform:scale(1.1)}
+.vol-row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.vol-row svg{flex-shrink:0;color:var(--slate)}
+input[type=range]{flex:1;-webkit-appearance:none;height:4px;background:linear-gradient(90deg,var(--sapphire) var(--p,50%),rgba(147,197,253,0.3) var(--p,50%));border-radius:999px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--sapphire);cursor:pointer;box-shadow:0 2px 6px rgba(59,130,246,0.4)}
+
+.tr-body{padding:8px 24px 24px;position:relative;z-index:1}
+.tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.tr{aspect-ratio:1;background:linear-gradient(135deg,rgba(255,255,255,0.7) 0%,rgba(219,234,254,0.4) 100%);border:1px solid rgba(147,197,253,0.4);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0;text-align:center;position:relative;cursor:help;transition:all 0.25s;overflow:hidden}
+.tr:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--sapphire)}
+.tr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--r);filter:saturate(1.05) brightness(0.96)}
+.tr-name{position:relative;font-family:'ZCOOL XiaoWei',serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:1px;padding:6px 8px 10px;width:100%;background:linear-gradient(to top,rgba(15,23,42,0.78) 30%,rgba(15,23,42,0) 100%);text-shadow:0 2px 6px rgba(0,0,0,0.6)}
+.tr-rank{position:absolute;top:6px;left:6px;font-size:8px;font-weight:900;letter-spacing:1px;padding:2px 5px;border-radius:4px;background:rgba(15,23,42,0.7);color:#fff}
+.tr-rank.SSR{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#78350F}
+.tr-rank.SR{background:linear-gradient(135deg,#A78BFA,#7C3AED);color:#fff}
+.tr-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:200px;background:var(--ink);color:#fff;padding:10px 12px;border-radius:12px;font-size:11px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity 0.2s;z-index:20;box-shadow:0 12px 24px rgba(0,0,0,0.2)}
+
+/* 鼓励台词浮层 */
+.quote-banner{position:fixed;top:24px;left:50%;transform:translate(-50%,-30px);background:linear-gradient(135deg,rgba(15,23,42,0.92) 0%,rgba(76,29,149,0.92) 100%);color:#fff;padding:14px 32px;border-radius:999px;font-family:'ZCOOL XiaoWei','Ma Shan Zheng',serif;font-size:18px;font-weight:600;letter-spacing:2px;box-shadow:0 16px 40px rgba(76,29,149,0.4),inset 0 1px 0 rgba(255,255,255,0.2);border:1px solid rgba(167,139,250,0.4);z-index:9999;opacity:0;pointer-events:none;transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s;max-width:80vw;text-align:center}
+.quote-banner.show{opacity:1;transform:translate(-50%,0)}
+.quote-banner::before{content:"";position:absolute;inset:-2px;background:linear-gradient(135deg,var(--sakura),var(--sapphire),var(--mint-deep));border-radius:inherit;z-index:-1;opacity:0.6;filter:blur(8px)}
+
+/* TTS 开关按钮 */
+.tts-btn{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.9);border:1px solid rgba(147,197,253,0.5);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;font-size:20px;z-index:200;transition:all 0.2s}
+.tts-btn:hover{transform:scale(1.08);background:#fff}
+.tts-btn.off{opacity:0.5;text-decoration:line-through}
+.tr-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink)}
+.tr:hover .tr-tip{opacity:1}
+
+/* bottom */
+.bot{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:24px}
+@media (max-width:980px){.bot{grid-template-columns:1fr}}
+
+.cal-body{padding:8px 24px 24px;position:relative;z-index:1}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+.cal-month{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:2px}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:28px;height:28px;border:0;border-radius:8px;background:rgba(255,255,255,0.6);cursor:pointer;color:var(--slate);border:1px solid rgba(147,197,253,0.4);transition:all 0.2s}
+.cal-nav button:hover{background:#fff;color:var(--sapphire)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-wd{font-size:11px;color:var(--slate-light);text-align:center;padding:6px 0;font-weight:600;letter-spacing:1px}
+.cal-wd.we{color:var(--sakura-deep)}
+.cal-d{aspect-ratio:0.95;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--slate);border-radius:10px;position:relative;transition:all 0.2s;padding:4px 2px;cursor:default;line-height:1.1}
+.cal-d:not(.muted):hover{background:rgba(255,255,255,0.7)}
+.cal-d .d-num{font-weight:600;font-size:15px}
+.cal-d .d-lunar{font-size:9px;color:var(--slate-light);margin-top:1px;letter-spacing:0}
+.cal-d.muted{color:rgba(148,163,184,0.3)}
+.cal-d.muted .d-lunar{color:rgba(148,163,184,0.25)}
+.cal-d.we .d-num{color:var(--sakura-deep)}
+.cal-d.today{background:linear-gradient(135deg,var(--sapphire) 0%,var(--plum) 100%);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(99,102,241,0.4)}
+.cal-d.today .d-num,.cal-d.today .d-lunar{color:#fff}
+.cal-d.today.we .d-num{color:#FCE7F3}
+.cal-d.done::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.cal-d.done:not(.today){background:rgba(252,211,77,0.18)}
+.cal-d.fest .d-lunar{color:#DC2626;font-weight:700}
+.cal-d.trad .d-lunar{color:#DB2777;font-weight:700}
+.cal-d.term .d-lunar{color:#059669;font-weight:700}
+.cal-d.today .d-lunar{color:#FEF3C7 !important}
+.cal-d .fest-tag{position:absolute;top:2px;right:2px;font-size:7px;padding:1px 3px;border-radius:3px;background:#DC2626;color:#fff;font-weight:700;letter-spacing:0;line-height:1}
+.cal-d.trad .fest-tag{background:#DB2777}
+.cal-d.term .fest-tag{background:#059669}
+.cal-d.today .fest-tag{box-shadow:0 0 0 1px rgba(255,255,255,0.5)}
+
+.today-bar{background:linear-gradient(135deg,rgba(59,130,246,0.08) 0%,rgba(244,114,182,0.08) 100%);border:1px solid rgba(147,197,253,0.4);border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.today-bar .tb-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.today-bar .tb-solar{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:2px}
+.today-bar .tb-week{font-size:12px;color:var(--slate);letter-spacing:1px}
+.today-bar .tb-lunar{font-family:'ZCOOL XiaoWei',serif;font-size:14px;color:var(--plum);letter-spacing:2px}
+.today-bar .tb-tags{display:flex;gap:6px;flex-wrap:wrap}
+.today-bar .tb-tag{font-size:11px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid rgba(147,197,253,0.5);color:var(--slate);letter-spacing:1px}
+.today-bar .tb-tag.fest{background:#DC2626;color:#fff;border-color:transparent}
+.today-bar .tb-tag.trad{background:#DB2777;color:#fff;border-color:transparent}
+.today-bar .tb-tag.term{background:#059669;color:#fff;border-color:transparent}
+
+.cal-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--slate-light);letter-spacing:1px}
+.cal-legend span{display:flex;align-items:center;gap:4px}
+.cal-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-festival{background:#DC2626}
+.dot-trad{background:#DB2777}
+.dot-term{background:#059669}
+.dot-done{background:var(--gold)}
+
+.todo-body{padding:8px 24px 24px;position:relative;z-index:1}
+.todo-input{display:flex;gap:8px;margin:6px 0 14px}
+.todo-input input{flex:1;border:1px solid rgba(147,197,253,0.5);background:rgba(255,255,255,0.7);padding:11px 14px;border-radius:var(--r-sm);font-family:inherit;font-size:13px;color:var(--ink);outline:none;transition:all 0.2s}
+.todo-input input:focus{background:#fff;border-color:var(--sapphire);box-shadow:0 0 0 3px rgba(59,130,246,0.15)}
+.todo-add{width:40px;border:0;border-radius:var(--r-sm);cursor:pointer;background:linear-gradient(135deg,var(--sapphire) 0%,var(--plum) 100%);color:#fff;font-size:18px;transition:all 0.2s;box-shadow:0 4px 10px rgba(99,102,241,0.3)}
+.todo-add:hover{transform:scale(1.05)}
+.todo-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto}
+.todo-list::-webkit-scrollbar{width:6px}
+.todo-list::-webkit-scrollbar-thumb{background:rgba(147,197,253,0.5);border-radius:3px}
+.todo-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);background:rgba(255,255,255,0.55);border:1px solid rgba(219,234,254,0.6);transition:all 0.2s}
+.todo-item:hover{background:rgba(255,255,255,0.85)}
+.todo-item.done{opacity:0.55}
+.todo-item.done .todo-text{text-decoration:line-through;color:var(--slate-light)}
+.todo-check{width:18px;height:18px;border-radius:6px;border:2px solid rgba(147,197,253,0.7);background:#fff;cursor:pointer;flex-shrink:0;display:grid;place-items:center;transition:all 0.2s}
+.todo-check.on{background:linear-gradient(135deg,var(--mint-deep) 0%,#10B981 100%);border-color:var(--mint-deep);color:#fff}
+.todo-check.on::after{content:"✓";font-size:11px;font-weight:900}
+.todo-text{flex:1;font-size:13px;color:var(--ink)}
+.todo-del{background:transparent;border:0;cursor:pointer;color:var(--slate-light);font-size:14px;opacity:0;transition:opacity 0.2s}
+.todo-item:hover .todo-del{opacity:1}
+.todo-del:hover{color:#EF4444}
+.todo-empty{text-align:center;color:var(--slate-light);font-size:12px;padding:20px 0;font-style:italic}
+
+.toast-wrap{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;gap:10px}
+.toast{background:rgba(15,23,42,0.92);backdrop-filter:blur(12px);color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;letter-spacing:1px;box-shadow:0 16px 40px rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.1);animation:toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;display:flex;align-items:center;gap:10px}
+.toast .icon{font-size:18px}
+@keyframes toastIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{to{transform:translateY(-20px);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">修</div>
+      <div>
+        <div class="brand-name">修真录 · 番茄钟</div>
+        <div class="brand-sub">CULTIVATION · POMODORO · MORTAL JOURNEY</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="now-chip" id="nowChip" style="display:none">
+        <span class="dot"></span>
+        <span id="nowText">打坐中</span>
+      </div>
+      <div class="score-chip">
+        <span>✦</span>
+        <span>累计 <b id="topTotal">0</b> 柱香</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+
+    <div class="card timer-card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">I · FURNACE</div>
+          <div class="card-title">炉 鼎 · 火 候</div>
+        </div>
+        <div class="card-deco"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="timer-body">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 280 280" width="280" height="280">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3B82F6"/>
+                <stop offset="50%" stop-color="#A78BFA"/>
+                <stop offset="100%" stop-color="#F472B6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg-outer" cx="140" cy="140" r="132"/>
+            <circle class="ring-bg" cx="140" cy="140" r="118"/>
+            <circle class="ring-fg" id="ringFg" cx="140" cy="140" r="118" stroke-dasharray="741" stroke-dashoffset="0"/>
+          </svg>
+          <div class="ring-deco">
+            <svg viewBox="0 0 280 280" width="280" height="280">
+              <g fill="none" stroke="rgba(147,197,253,0.5)" stroke-width="0.8">
+                <circle cx="140" cy="140" r="138" stroke-dasharray="2 8"/>
+              </g>
+              <g fill="#3B82F6" opacity="0.5">
+                <circle cx="140" cy="2" r="3"/>
+                <circle cx="278" cy="140" r="3"/>
+                <circle cx="140" cy="278" r="3"/>
+                <circle cx="2" cy="140" r="3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="ring-center">
+            <div class="time">
+              <span id="mm">25</span>
+              <span class="colon">:</span>
+              <span id="ss">00</span>
+            </div>
+            <div class="phase" id="phase">待 命</div>
+            <div class="phase-en" id="phaseEn">standby</div>
+          </div>
+        </div>
+
+        <div class="timer-right">
+          <div class="spin-row">
+            <label class="spin">
+              <span class="spin-label">打 坐</span>
+              <span class="spin-val">
+                <input type="number" id="workMin" value="25" min="1" max="120">
+                <span class="spin-unit">min</span>
+              </span>
+            </label>
+            <label class="spin">
+              <span class="spin-label">调 息</span>
+              <span class="spin-val">
+                <input type="number" id="restMin" value="5" min="1" max="60">
+                <span class="spin-unit">min</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnStart">入 定</button>
+            <button class="btn btn-ghost" id="btnPause">止 念</button>
+            <button class="btn btn-danger" id="btnReset">出 关</button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--slate);padding:0 4px">
+            <span>剩余: <b id="leftLabel" style="color:var(--ink)">25:00</b></span>
+            <span>下个阶段: <b id="nextLabel" style="color:var(--ink)">调息 5min</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card realm-card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">II · REALM</div>
+          <div class="card-title">境 · 界</div>
+        </div>
+        <div class="card-deco"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="realm-body">
+        <div class="realm-name" id="realmName">凡夫</div>
+        <div class="realm-en" id="realmEn">MORTAL</div>
+
+        <div class="realm-bar-wrap">
+          <div class="realm-bar-info">
+            <span class="label">距 <b id="nextRealmName">练气一层</b></span>
+            <span class="next" id="nextRealmDist">尚需 1 次</span>
+          </div>
+          <div class="realm-bar"><div class="realm-bar-fill" id="realmBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="realm-stats">
+          <div class="stat">
+            <div class="stat-num" id="todayN">0</div>
+            <div class="stat-label">今 日 · TODAY</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="totalN">0</div>
+            <div class="stat-label">累 计 · TOTAL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="char-section">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">III · COMPANIONS</div>
+        <div class="section-title">道 · 友 录</div>
+      </div>
+      <div class="section-aux">悬 停 看 道 友 详 情</div>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  <section class="tri">
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">IV · AMBIENCE</div>
+          <div class="card-title">道 · 音</div>
+        </div>
+      </div>
+      <div class="amb-body">
+        <div class="amb-grid" id="ambGrid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">V · MELODY</div>
+          <div class="card-title">道 · 音 阁</div>
+        </div>
+      </div>
+      <div class="music-body">
+        <div class="vinyl-area">
+          <div class="vinyl" id="vinyl"></div>
+          <div class="track">
+            <div class="track-title" id="trackTitle">高 山 流 水</div>
+            <div class="track-sub" id="trackSub">古 琴 独 奏 · 自 选</div>
+          </div>
+        </div>
+        <div class="player-row">
+          <button class="player-btn" id="prevBtn">⏮</button>
+          <button class="player-btn main" id="playBtn">▶</button>
+          <button class="player-btn" id="nextBtn">⏭</button>
+        </div>
+        <div class="vol-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <input type="range" id="musicVol" min="0" max="100" value="55" style="--p:55%">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">VI · TREASURES</div>
+          <div class="card-title">法 · 宝 阁</div>
+        </div>
+      </div>
+      <div class="tr-body">
+        <div class="tr-grid" id="trGrid"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="bot">
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">VII · ALMANAC</div>
+          <div class="card-title">修 · 炼 日 历</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="today-bar" id="todayBar"></div>
+        <div class="cal-head">
+          <span class="cal-month" id="calMonth"></span>
+          <span class="cal-nav">
+            <button id="calPrev">‹</button>
+            <button id="calToday" title="回到今天">今</button>
+            <button id="calNext">›</button>
+          </span>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="cal-legend">
+          <span><i class="dot-festival"></i>法定节日</span>
+          <span><i class="dot-trad"></i>传统节日</span>
+          <span><i class="dot-term"></i>节气</span>
+          <span><i class="dot-done"></i>已修炼</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-tag">VIII · TASKS</div>
+          <div class="card-title">待 · 办 事 项</div>
+        </div>
+      </div>
+      <div class="todo-body">
+        <div class="todo-input">
+          <input id="todoInput" type="text" placeholder="今日要做的事..." maxlength="60">
+          <button class="todo-add" id="todoAdd">+</button>
+        </div>
+        <div class="todo-list" id="todoList"></div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<button class="tts-btn" id="ttsBtn" title="语音播报 (点击开关)">🔊</button>
+
+<script>
+/* ============ DATA ============ */
+const CHARS = [
+  {key:"hanli",      name:"韩 立",  title:"主角 · 渡劫期",    badge:"SSR", badgeCls:"legend", icon:"主", hue:215, hair:"#1F2937", outfit:"#1E40AF",
+   lines:["道友 修真路漫漫 莫要懈怠","小子今日打坐 又有所悟","坚持下去 飞升之日不远矣"]},
+  {key:"nangong_wan",name:"南宫婉",  title:"道侣 · 元婴大圆满", badge:"SSR", badgeCls:"legend", icon:"妻", hue:340, hair:"#312E81", outfit:"#831843",
+   lines:["立哥哥 婉儿陪你修炼","累了便歇歇 莫要伤了道基","你若坚持 我便永远等你"]},
+  {key:"ziling",     name:"紫 灵",  title:"挚友 · 化神中期",  badge:"SR",  badgeCls:"epic",   icon:"友", hue:270, hair:"#5B21B6", outfit:"#7C3AED",
+   lines:["小哥哥 又在偷懒了么","紫灵看着你呢 认真修炼","哼 这点境界算什么"]},
+  {key:"yinyue",     name:"银 月",  title:"灵宠 · 妖族魔体",  badge:"SR",  badgeCls:"epic",   icon:"宠", hue:200, hair:"#94A3B8", outfit:"#475569",
+   lines:["主人 银月就在身边","哼 这点苦也叫修炼?","继续 银月可不会让主人丢脸"]},
+  {key:"xuangu",     name:"玄 骨",  title:"宿敌 · 已陨",      badge:"SR",  badgeCls:"epic",   icon:"敌", hue:280, hair:"#1E1B4B", outfit:"#4C1D95",
+   lines:["哼 凡夫俗子 也敢妄称修真","看不见的对手才最可怕","懒惰是大忌 你迟早会后悔的"]},
+  {key:"fengxi",     name:"风 希",  title:"师姐 · 筑基后期",  badge:"R",   badgeCls:"rare",   icon:"姐", hue:160, hair:"#065F46", outfit:"#10B981",
+   lines:["师弟 别浪费光阴啊","修真之路 不进则退","加油呢 风希看好你"]},
+];
+
+const AMB = [
+  {key:"rain",    name:"山 雨", en:"rain",    icon:"☂"},
+  {key:"thunder", name:"惊 雷", en:"thunder", icon:"⚡"},
+  {key:"wind",    name:"松 风", en:"wind",    icon:"≈"},
+  {key:"birds",   name:"幽 鸟", en:"birds",   icon:"𓅄"},
+  {key:"insects", name:"夜 虫", en:"insects", icon:"✺"},
+  {key:"music",   name:"古 筝", en:"guzheng", icon:"♪"},
+];
+
+const TREASURES = [
+  {img:"qingzhu_fengjian", name:"青竹蜂云剑", rank:"SSR", desc:"韩立成名法器,竹身藏蜂,杀机暗藏,见血封喉。"},
+  {img:"xiaolv_ping",      name:"小绿瓶",     rank:"SSR", desc:"修士疗伤续命之神物,内蕴一缕生灵之气。"},
+  {img:"xuantian_jian",    name:"玄天斩灵剑", rank:"SSR", desc:"魔道至宝,斩灵无形,韩立后期主战之器。"},
+  {img:"ziluo_yan",        name:"紫罗极焰",   rank:"SSR", desc:"奇火之首,焚天炼宝,无物不化。"},
+  {img:"leiyun_fan",       name:"雷云幡",     rank:"SR",  desc:"雷属性灵宝,可召万钧神雷,炸响天地。"},
+  {img:"xuanyin_qi",       name:"玄阴罡气",   rank:"SR",  desc:"阴寒至极的护身罡气,冰封万里。"},
+];
+
+const REALMS = [
+  {name:"凡  夫",     en:"MORTAL",        req:0},
+  {name:"练气一层",   en:"QI · LV.1",     req:1},
+  {name:"练气七层",   en:"QI · LV.7",     req:5},
+  {name:"筑基初期",   en:"FOUNDATION I",  req:12},
+  {name:"筑基大圆满", en:"FOUNDATION ✦",  req:25},
+  {name:"结丹初期",   en:"CORE I",        req:42},
+  {name:"结丹后期",   en:"CORE III",      req:65},
+  {name:"元婴初期",   en:"NASCENT I",     req:95},
+  {name:"元婴大圆满", en:"NASCENT ✦",     req:140},
+  {name:"化神中期",   en:"DIVINITY",      req:200},
+  {name:"炼虚合道",   en:"VOID MERGE",    req:280},
+  {name:"大乘期",     en:"GRAND",         req:380},
+  {name:"渡劫飞升",   en:"ASCENSION",     req:500},
+];
+
+/* 古风正经台词 */
+const QUOTES = [
+  "心若坚定 纵世间百劫 亦能从容渡之",
+  "修真之路 如逆水行舟 不进则退",
+  "天行健 君子以自强不息",
+  "万事万物 皆有因果",
+  "宁静以致远 淡泊以明志",
+  "一花一世界 一叶一菩提",
+  "道心通明 万法可成",
+  "心猿意马 难入大道",
+];
+
+/* 鼓励/吐槽台词 (开始任务时随机播报) */
+const BANTER = [
+  "请不要放弃治疗！你还有救！",
+  "好好学习 你还有救！",
+  "再坚持一柱香 道心可成",
+  "懒癌虽重 但你还能挣扎一下",
+  "学海无涯 别老想着跳船",
+  "今日不打坐 明日变凡人",
+  "看你眉间紫气 是天选打工人没错了",
+  "凡夫俗子 也敢说累?",
+  "别走神！师父在云端看着你",
+  "再摸鱼 罚抄《道德经》三千遍",
+  "一柱香都坚持不了 还想飞升?",
+  "认真点 别让南宫婉笑话你",
+  "下一个境界就在眼前 别怂",
+  "你不是凡人 你是未来的渡劫期",
+  "醒醒 修真不是靠运气",
+];
+
+/* 完成一柱香的庆贺台词 */
+const COMPLETION = [
+  "道友 一柱香功成 修为又精进了一分",
+  "了不起 你又坚持下来了",
+  "好样的 这才是修真者的觉悟",
+  "境界又近一步 继续加油",
+  "比那些半途而废的修士强多了",
+  "这一炷 烧得值",
+  "成了 这次修炼颇有所得",
+];
+
+/* 中途偷懒/暂停时的台词 */
+const PAUSE_LINES = [
+  "嗯? 又要止念? 你这道心不稳啊",
+  "停下了? 修真不是过家家",
+  "歇一会儿吧 别走太远",
+  "再这样下去 玄骨该笑话你了",
+];
+
+/* ============ STATE ============ */
+const LS = "xiuzhen_pomo_v2";
+let state = loadState();
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LS) || "{}");
+    return {
+      total: s.total || 0, today: s.today || 0, todayDate: s.todayDate || "",
+      history: s.history || {}, todos: s.todos || [], ambOn: s.ambOn || {},
+      volume: s.volume ?? 0.55,
+    };
+  }catch(_){
+    return {total:0, today:0, todayDate:"", history:{}, todos:[], ambOn:{}, volume:0.55};
+  }
+}
+function saveState(){localStorage.setItem(LS, JSON.stringify(state))}
+
+{
+  const today = new Date().toISOString().slice(0,10);
+  if(state.todayDate !== today){ state.today = 0; state.todayDate = today; saveState(); }
+}
+
+/* ============ PARTICLES ============ */
+(function(){
+  const p = document.getElementById("particles");
+  for(let i=0;i<14;i++){
+    const f = document.createElement("div");
+    f.className = "flake";
+    f.style.left = Math.random()*100 + "%";
+    f.style.animationDuration = (10 + Math.random()*8) + "s";
+    f.style.animationDelay = (Math.random()*8) + "s";
+    const s = 4 + Math.random()*5;
+    f.style.width = s+"px"; f.style.height = s+"px";
+    p.appendChild(f);
+  }
+  for(let i=0;i<8;i++){
+    const f = document.createElement("div");
+    f.className = "petal";
+    f.style.left = Math.random()*100 + "%";
+    f.style.animationDuration = (12 + Math.random()*10) + "s";
+    f.style.animationDelay = (Math.random()*10) + "s";
+    p.appendChild(f);
+  }
+})();
+
+/* ============ CHARACTERS ============ */
+function charSVG(c){
+  const skin = "#FDE4D3";
+  const accent = `hsl(${c.hue}, 70%, 75%)`;
+  const accentDeep = `hsl(${c.hue}, 65%, 50%)`;
+  const id = c.key;
+  return `<svg class="char-svg" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="hsl(${c.hue},60%,90%)"/>
+        <stop offset="100%" stop-color="hsl(${(c.hue+30)%360},50%,85%)"/>
+      </linearGradient>
+      <radialGradient id="aura-${id}" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="${accent}" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="200" height="280" fill="url(#bg-${id})"/>
+    <circle cx="100" cy="110" r="90" fill="url(#aura-${id})"/>
+    <g opacity="0.4" fill="${accentDeep}">
+      <circle cx="30" cy="40" r="2"/><circle cx="170" cy="60" r="2.5"/>
+      <circle cx="20" cy="180" r="2"/><circle cx="180" cy="220" r="2"/>
+    </g>
+    <path d="M 50 280 L 60 200 Q 100 175 140 200 L 150 280 Z" fill="${c.outfit}" opacity="0.95"/>
+    <path d="M 70 220 Q 100 230 130 220" stroke="${accent}" stroke-width="2" fill="none" opacity="0.7"/>
+    <rect x="88" y="155" width="24" height="20" fill="${skin}"/>
+    <ellipse cx="100" cy="125" rx="38" ry="42" fill="${skin}"/>
+    <path d="M 60 130 Q 50 90 80 70 Q 100 60 120 70 Q 150 90 140 130 L 140 165 Q 130 145 100 145 Q 70 145 60 165 Z" fill="${c.hair}"/>
+    <path d="M 70 95 Q 85 80 100 85 Q 115 80 130 95 Q 125 105 100 110 Q 75 105 70 95 Z" fill="${c.hair}"/>
+    <ellipse cx="65" cy="125" rx="4" ry="7" fill="${skin}"/>
+    <ellipse cx="135" cy="125" rx="4" ry="7" fill="${skin}"/>
+    <ellipse cx="85" cy="125" rx="7" ry="9" fill="#fff"/>
+    <ellipse cx="115" cy="125" rx="7" ry="9" fill="#fff"/>
+    <ellipse cx="85" cy="126" rx="5" ry="7" fill="${accentDeep}"/>
+    <ellipse cx="115" cy="126" rx="5" ry="7" fill="${accentDeep}"/>
+    <ellipse cx="85" cy="127" rx="2.5" ry="4" fill="#0F172A"/>
+    <ellipse cx="115" cy="127" rx="2.5" ry="4" fill="#0F172A"/>
+    <circle cx="83" cy="123" r="1.4" fill="#fff"/>
+    <circle cx="113" cy="123" r="1.4" fill="#fff"/>
+    <path d="M 78 113 Q 85 110 92 113" stroke="${c.hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 108 113 Q 115 110 122 113" stroke="${c.hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 100 130 L 99 140 L 101 140 Z" fill="${accentDeep}" opacity="0.3"/>
+    <path d="M 94 148 Q 100 152 106 148" stroke="#9F1239" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="78" cy="140" rx="6" ry="3" fill="#FBB1CB" opacity="0.6"/>
+    <ellipse cx="122" cy="140" rx="6" ry="3" fill="#FBB1CB" opacity="0.6"/>
+    <path d="M 80 175 L 100 195 L 120 175" stroke="${accent}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function renderChars(){
+  const g = document.getElementById("charGrid");
+  g.innerHTML = CHARS.map(c=>`<div class="char" data-key="${c.key}">
+      <div class="char-img-wrap">
+        <img class="char-img" src="portraits/${c.key}.png" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div style="display:none;width:100%;height:100%">${charSVG(c)}</div>
+        <div class="char-tag-icon">${c.icon}</div>
+        <div class="char-badge ${c.badgeCls}">${c.badge}</div>
+      </div>
+      <div class="char-info">
+        <div class="char-name">${c.name}</div>
+        <div class="char-title">${c.title}</div>
+      </div>
+    </div>`).join("");
+}
+renderChars();
+
+/* ============ AMBIENCE ============ */
+function renderAmb(){
+  const g = document.getElementById("ambGrid");
+  g.innerHTML = AMB.map(a=>`
+    <div class="amb-chip ${state.ambOn[a.key]?'on':''}" data-key="${a.key}">
+      <div class="amb-icon">${a.icon}</div>
+      <div>
+        <div class="amb-name">${a.name}</div>
+        <div class="amb-en">${a.en}</div>
+      </div>
+    </div>`).join("");
+  g.querySelectorAll(".amb-chip").forEach(el=>{
+    el.addEventListener("click",()=>{
+      const k = el.dataset.key;
+      state.ambOn[k] = !state.ambOn[k];
+      if(state.ambOn[k]) ambStart(k); else ambStop(k);
+      saveState(); renderAmb();
+    });
+  });
+}
+renderAmb();
+// 页面加载时恢复已开的环境音 (需要用户先交互一次,浏览器才允许 AudioContext)
+function restoreAmb(){
+  Object.keys(state.ambOn).forEach(k=>{ if(state.ambOn[k]) ambStart(k); });
+}
+document.addEventListener("click", function once(){
+  document.removeEventListener("click", once);
+  restoreAmb();
+}, {once:true});
+
+/* ============ TREASURES ============ */
+function renderTr(){
+  document.getElementById("trGrid").innerHTML = TREASURES.map(t=>`
+    <div class="tr">
+      <span class="tr-rank ${t.rank}">${t.rank}</span>
+      <img class="tr-img" src="assets/treasures/${t.img}.png" alt="${t.name}" loading="lazy">
+      <span class="tr-name">${t.name}</span>
+      <span class="tr-tip">${t.desc}</span>
+    </div>`).join("");
+}
+renderTr();
+
+/* ============ TIMER ============ */
+let timer = { state:"idle", prevState:"work", startTs:0, remain:25*60, total:25*60, raf:null };
+
+function fmt(s){
+  s = Math.max(0,Math.floor(s));
+  return [String(Math.floor(s/60)).padStart(2,"0"), String(s%60).padStart(2,"0")];
+}
+
+const $ = id => document.getElementById(id);
+const dom = {};
+["mm","ss","leftLabel","phase","phaseEn","nextLabel","nowChip","nowText",
+ "ringFg","vinyl","playBtn","workMin","restMin","todayN","totalN","topTotal",
+ "realmName","realmEn","nextRealmName","nextRealmDist","realmBar","calMonth","cal",
+ "todayBar","musicVol"].forEach(id => { dom[id] = $(id); });
+
+const PHASE_LABELS = {idle:["待 命","standby"], work:["打 坐","cultivating"],
+                     rest:["调 息","resting"], paused:["止 念","paused"]};
+
+function updateRing(){
+  dom.ringFg.setAttribute("stroke-dashoffset", 2*Math.PI*118 * (1 - timer.remain/timer.total));
+}
+function updateTimerUI(){
+  const [m,ss] = fmt(timer.remain);
+  dom.mm.textContent = m;
+  dom.ss.textContent = ss;
+  dom.leftLabel.textContent = `${m}:${ss}`;
+
+  const [ph, en] = PHASE_LABELS[timer.state] || PHASE_LABELS.idle;
+  dom.phase.textContent = ph;
+  dom.phaseEn.textContent = en;
+
+  dom.nextLabel.textContent = timer.state === "work"
+    ? `调息 ${dom.restMin.value}min`
+    : `打坐 ${dom.workMin.value}min`;
+
+  if(timer.state==="work" || timer.state==="rest"){
+    dom.nowChip.style.display = "flex";
+    dom.nowText.textContent = timer.state==="work" ? "打 坐 中" : "调 息 中";
+  } else dom.nowChip.style.display = "none";
+
+  updateRing();
+}
+function tick(){
+  if(timer.state !== "work" && timer.state !== "rest") return;
+  const elapsed = (performance.now() - timer.startTs)/1000;
+  timer.remain = Math.max(0, timer.total - elapsed);
+  const sec = Math.ceil(timer.remain);
+  if(sec !== timer.lastSec){ timer.lastSec = sec; updateTimerUI(); }
+  if(timer.remain <= 0) onPhaseEnd();
+  else timer.raf = requestAnimationFrame(tick);
+}
+function onPhaseEnd(){
+  bell();
+  if(timer.state === "work"){
+    state.total += 1;
+    state.today += 1;
+    const today = new Date().toISOString().slice(0,10);
+    state.history[today] = (state.history[today]||0) + 1;
+    saveState();
+    refreshStats();
+    const cline = pickArr(COMPLETION);
+    toast("✦", "打坐完成 +1柱香 · " + cline);
+    speak(cline);
+    showQuote(cline, 5000);
+    timer.state = "rest";
+    timer.total = parseInt(document.getElementById("restMin").value) * 60;
+    timer.remain = timer.total;
+    timer.startTs = performance.now();
+    updateTimerUI();
+    timer.raf = requestAnimationFrame(tick);
+  } else if(timer.state === "rest"){
+    toast("☕", "调息结束 · 再来一次?");
+    speak("调息已毕 再来一柱香?");
+    timer.state = "idle";
+    timer.total = parseInt(document.getElementById("workMin").value) * 60;
+    timer.remain = timer.total;
+    updateTimerUI();
+    document.getElementById("vinyl").classList.remove("playing");
+  }
+}
+function start(){
+  ensureCtx();
+  if(timer.state === "paused"){
+    timer.state = timer.prevState;
+    timer.startTs = performance.now() - (timer.total - timer.remain)*1000;
+  }else if(timer.state === "idle"){
+    timer.state = "work";
+    timer.total = parseInt(document.getElementById("workMin").value) * 60;
+    timer.remain = timer.total;
+    timer.startTs = performance.now();
+  }
+  const line = pickArr(BANTER);
+  toast("⛩", "入定 · " + line);
+  speak(line);
+  showQuote(line, 5000);
+  updateTimerUI();
+  timer.raf = requestAnimationFrame(tick);
+  document.getElementById("vinyl").classList.add("playing");
+}
+function pause(){
+  if(timer.state === "work" || timer.state === "rest"){
+    timer.prevState = timer.state;
+    timer.state = "paused";
+    cancelAnimationFrame(timer.raf);
+    updateTimerUI();
+    const line = pickArr(PAUSE_LINES);
+    toast("☷", "止念 · " + line);
+    speak(line);
+    document.getElementById("vinyl").classList.remove("playing");
+  }else if(timer.state === "paused"){
+    start();
+  }
+}
+function reset(){
+  cancelAnimationFrame(timer.raf);
+  timer.state = "idle";
+  timer.total = parseInt(document.getElementById("workMin").value) * 60;
+  timer.remain = timer.total;
+  updateTimerUI();
+  toast("⊘", "出关 · 已重置");
+  document.getElementById("vinyl").classList.remove("playing");
+}
+document.getElementById("btnStart").onclick = start;
+document.getElementById("btnPause").onclick = pause;
+document.getElementById("btnReset").onclick = reset;
+document.getElementById("workMin").onchange = ()=>{ if(timer.state==="idle"){ timer.total = parseInt(document.getElementById("workMin").value)*60; timer.remain = timer.total; updateTimerUI(); } };
+
+/* ============ REALM ============ */
+function getRealm(n){
+  let cur = REALMS[0], idx = 0;
+  for(let i=0;i<REALMS.length;i++){
+    if(n >= REALMS[i].req){ cur = REALMS[i]; idx = i; }
+  }
+  return {cur, next: REALMS[idx+1], idx};
+}
+function refreshStats(){
+  document.getElementById("todayN").textContent = state.today;
+  document.getElementById("totalN").textContent = state.total;
+  document.getElementById("topTotal").textContent = state.total;
+  const {cur, next} = getRealm(state.total);
+  document.getElementById("realmName").textContent = cur.name;
+  document.getElementById("realmEn").textContent = cur.en;
+  if(next){
+    document.getElementById("nextRealmName").textContent = next.name;
+    document.getElementById("nextRealmDist").textContent = `尚需 ${next.req - state.total} 次`;
+    const pct = Math.max(0, Math.min(100, (state.total - cur.req) / (next.req - cur.req) * 100));
+    document.getElementById("realmBar").style.width = pct + "%";
+  }else{
+    document.getElementById("nextRealmName").textContent = "—";
+    document.getElementById("nextRealmDist").textContent = "已达巅峰";
+    document.getElementById("realmBar").style.width = "100%";
+  }
+  renderCal();
+}
+
+/* ============ LUNAR (1900-2100) ============ */
+const LUNAR_INFO = [
+0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04bd7,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520];
+function lunarYearDays(y){
+  let v = lunarYearDays._c[y-1900];
+  if(v !== undefined) return v;
+  let s=348;
+  for(let i=0x8000;i>0x8;i>>=1) s+=(LUNAR_INFO[y-1900]&i)?1:0;
+  v = s+leapDays(y);
+  lunarYearDays._c[y-1900] = v;
+  return v;
+}
+lunarYearDays._c = [];
+function leapMonth(y){return LUNAR_INFO[y-1900]&0xf}
+function leapDays(y){return leapMonth(y)?((LUNAR_INFO[y-1900]&0x10000)?30:29):0}
+function monthDays(y,m){return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29}
+function solar2lunar(date){
+  const baseDate = new Date(1900,0,31);
+  let offset = Math.floor((date - baseDate)/86400000);
+  let i, leap=0, temp=0, year, month, day, isLeap=false;
+  for(i=1900;i<2101 && offset>0;i++){temp=lunarYearDays(i);offset-=temp;}
+  if(offset<0){offset+=temp;i--;}
+  year=i; leap=leapMonth(year);
+  for(i=1;i<13 && offset>0;i++){
+    if(leap>0 && i===(leap+1) && !isLeap){--i;isLeap=true;temp=leapDays(year);}
+    else temp=monthDays(year,i);
+    if(isLeap && i===(leap+1)) isLeap=false;
+    offset-=temp;
+  }
+  if(offset===0 && leap>0 && i===leap+1){
+    if(isLeap){isLeap=false;}else{isLeap=true;--i;}
+  }
+  if(offset<0){offset+=temp;--i;}
+  month=i; day=offset+1;
+  return {year, month, day, isLeap};
+}
+const LUNAR_DAY = ["","初一","初二","初三","初四","初五","初六","初七","初八","初九","初十",
+  "十一","十二","十三","十四","十五","十六","十七","十八","十九","二十",
+  "廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+const LUNAR_MONTH = ["","正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","腊月"];
+function lunarStr(L){return L.day===1 ? (L.isLeap?"闰":"")+LUNAR_MONTH[L.month] : LUNAR_DAY[L.day]}
+
+/* ============ 24 节气 (基于年份基准 + 偏移) ============ */
+const TERMS = ["小寒","大寒","立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种","夏至",
+               "小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至"];
+// 1900-2100 年 24 节气日期表 (按月份顺序两两一组,每月两个节气 + 该日的小时偏移)
+// 简化版:用常见公式 (各年差异 ±1 天)
+const TERM_INFO = [
+  0,21208,42467,63836,85337,107014,128867,150921,173149,195551,218072,240693,
+  263343,285989,308563,331033,353350,375494,397447,419210,440795,462224,483532,504758];
+function getTerm(y, n){
+  // n: 0..23
+  const base = new Date(1900,0,6,2,5);
+  const ms = base.getTime() + (31556925974.7*(y-1900) + TERM_INFO[n]*60000);
+  return new Date(ms);
+}
+function termOfDay(y, m, d){
+  // 返回当天对应的节气名,否则 null
+  const term1 = getTerm(y, m*2);
+  const term2 = getTerm(y, m*2+1);
+  if(term1.getDate()===d && term1.getMonth()===m) return TERMS[m*2];
+  if(term2.getDate()===d && term2.getMonth()===m) return TERMS[m*2+1];
+  return null;
+}
+
+/* ============ 节假日 ============ */
+// 公历 (法定/普通)
+const SOLAR_FESTIVALS = {
+  "1-1":   ["元旦",   "fest"],
+  "2-14":  ["情人节", "trad"],
+  "3-8":   ["妇女节", "trad"],
+  "3-12":  ["植树节", "trad"],
+  "4-1":   ["愚人节", "trad"],
+  "4-5":   ["清明节", "fest"],
+  "5-1":   ["劳动节", "fest"],
+  "5-4":   ["青年节", "trad"],
+  "6-1":   ["儿童节", "trad"],
+  "7-1":   ["建党节", "trad"],
+  "8-1":   ["建军节", "trad"],
+  "9-10":  ["教师节", "trad"],
+  "10-1":  ["国庆节", "fest"],
+  "10-31": ["万圣节", "trad"],
+  "12-24": ["平安夜", "trad"],
+  "12-25": ["圣诞节", "trad"],
+};
+// 农历 (月-日 -> 名称)
+const LUNAR_FESTIVALS = {
+  "1-1":   "春节",
+  "1-15":  "元宵节",
+  "2-2":   "龙抬头",
+  "5-5":   "端午节",
+  "7-7":   "七夕节",
+  "7-15":  "中元节",
+  "8-15":  "中秋节",
+  "9-9":   "重阳节",
+  "10-1":  "寒衣节",
+  "12-8":  "腊八节",
+  "12-23": "小年",
+};
+function festOfDay(y, m, d, L){
+  // 公历优先
+  const key = `${m+1}-${d}`;
+  if(SOLAR_FESTIVALS[key]){
+    const [name, kind] = SOLAR_FESTIVALS[key];
+    return {name, kind};
+  }
+  // 母亲节: 5 月第 2 个周日 / 父亲节: 6 月第 3 个周日
+  const dt = new Date(y, m, d);
+  const wd = dt.getDay();
+  if(m===4 && wd===0 && d>=8 && d<=14) return {name:"母亲节", kind:"trad"};
+  if(m===5 && wd===0 && d>=15 && d<=21) return {name:"父亲节", kind:"trad"};
+  // 农历
+  if(L){
+    const lkey = `${L.month}-${L.day}`;
+    if(LUNAR_FESTIVALS[lkey]) return {name:LUNAR_FESTIVALS[lkey], kind:"trad"};
+    // 除夕: 腊月最后一天
+    if(L.month===12){
+      const monthLen = monthDays(L.year, 12);
+      if(L.day === monthLen) return {name:"除夕", kind:"trad"};
+    }
+  }
+  return null;
+}
+
+/* ============ CALENDAR ============ */
+let calCursor = new Date();
+calCursor.setDate(1);
+const WEEK_CN = ["日","一","二","三","四","五","六"];
+
+function renderTodayBar(){
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  const L = solar2lunar(now);
+  const term = termOfDay(y, m, d);
+  const fest = festOfDay(y, m, d, L);
+  const wk = WEEK_CN[now.getDay()];
+  const tags = [];
+  if(fest) tags.push(`<span class="tb-tag ${fest.kind}">${fest.name}</span>`);
+  if(term) tags.push(`<span class="tb-tag term">${term}</span>`);
+  dom.todayBar.innerHTML = `
+    <div class="tb-top">
+      <span class="tb-solar">${y}年${m+1}月${d}日</span>
+      <span class="tb-week">星期${wk}</span>
+    </div>
+    <div class="tb-top">
+      <span class="tb-lunar">农历 ${L.isLeap?"闰":""}${LUNAR_MONTH[L.month]}${LUNAR_DAY[L.day]}</span>
+      <span class="tb-tags">${tags.join("")}</span>
+    </div>`;
+}
+
+function renderCal(){
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  dom.calMonth.textContent = `${y} 年 ${m+1} 月`;
+  const wd = ["一","二","三","四","五","六","日"];
+  const parts = wd.map((w,i)=>`<div class="cal-wd ${i>=5?'we':''}">${w}</div>`);
+  const first = new Date(y, m, 1);
+  const offset = first.getDay() === 0 ? 6 : first.getDay() - 1;
+  const prevMonthLen = new Date(y, m, 0).getDate();
+  for(let i=0;i<offset;i++){
+    parts.push(`<div class="cal-d muted"><span class="d-num">${prevMonthLen - offset + i + 1}</span></div>`);
+  }
+  const dim = new Date(y, m+1, 0).getDate();
+  const today = new Date();
+  const tY=today.getFullYear(), tM=today.getMonth(), tD=today.getDate();
+  for(let d=1; d<=dim; d++){
+    const ds = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const done = (state.history[ds]||0) > 0;
+    const isToday = (tY===y && tM===m && tD===d);
+    const dt = new Date(y, m, d);
+    const dayOfWeek = dt.getDay();
+    const isWe = (dayOfWeek === 0 || dayOfWeek === 6);
+    const L = solar2lunar(dt);
+    const term = termOfDay(y, m, d);
+    const fest = festOfDay(y, m, d, L);
+    let lunarLabel = lunarStr(L);
+    let cls = "";
+    let tag = "";
+    if(fest){
+      lunarLabel = fest.name;
+      cls = fest.kind;
+      tag = `<span class="fest-tag">${fest.kind==='fest'?'假':'节'}</span>`;
+    } else if(term){
+      lunarLabel = term;
+      cls = "term";
+      tag = `<span class="fest-tag">气</span>`;
+    }
+    const classes = [
+      isToday?'today':'',
+      done?'done':'',
+      isWe?'we':'',
+      cls,
+    ].filter(Boolean).join(' ');
+    parts.push(`<div class="cal-d ${classes}" title="${ds} ${LUNAR_MONTH[L.month]}${LUNAR_DAY[L.day]}${term?' · '+term:''}${fest?' · '+fest.name:''}">${tag}<span class="d-num">${d}</span><span class="d-lunar">${lunarLabel}</span></div>`);
+  }
+  const totalCells = offset + dim;
+  const trailing = (7 - (totalCells % 7)) % 7;
+  for(let i=1;i<=trailing;i++){
+    parts.push(`<div class="cal-d muted"><span class="d-num">${i}</span></div>`);
+  }
+  dom.cal.innerHTML = parts.join("");
+}
+document.getElementById("calPrev").onclick = ()=>{ calCursor.setMonth(calCursor.getMonth()-1); renderCal(); };
+document.getElementById("calNext").onclick = ()=>{ calCursor.setMonth(calCursor.getMonth()+1); renderCal(); };
+document.getElementById("calToday").onclick = ()=>{
+  calCursor = new Date(); calCursor.setDate(1); renderCal();
+};
+
+/* ============ TODOS ============ */
+function renderTodos(){
+  const l = document.getElementById("todoList");
+  if(!state.todos.length){
+    l.innerHTML = `<div class="todo-empty">尚 无 待 办 · 心 无 挂 碍</div>`;
+    return;
+  }
+  l.innerHTML = state.todos.map((t,i)=>`
+    <div class="todo-item ${t.done?'done':''}">
+      <div class="todo-check ${t.done?'on':''}" data-i="${i}"></div>
+      <div class="todo-text">${escapeHtml(t.text)}</div>
+      <button class="todo-del" data-i="${i}">✕</button>
+    </div>`).join("");
+  l.querySelectorAll(".todo-check").forEach(e=>e.onclick=()=>{
+    const i = +e.dataset.i; state.todos[i].done = !state.todos[i].done; saveState(); renderTodos();
+  });
+  l.querySelectorAll(".todo-del").forEach(e=>e.onclick=()=>{
+    const i = +e.dataset.i; state.todos.splice(i,1); saveState(); renderTodos();
+  });
+}
+function addTodo(){
+  const inp = document.getElementById("todoInput");
+  const t = inp.value.trim();
+  if(!t) return;
+  state.todos.push({text:t, done:false});
+  saveState(); renderTodos(); inp.value="";
+}
+document.getElementById("todoAdd").onclick = addTodo;
+document.getElementById("todoInput").addEventListener("keydown",e=>{ if(e.key==="Enter") addTodo(); });
+
+function escapeHtml(s){return s.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ============ MUSIC ============ */
+document.getElementById("playBtn").onclick = ()=>{
+  const v = document.getElementById("vinyl");
+  const b = document.getElementById("playBtn");
+  v.classList.toggle("playing");
+  b.textContent = v.classList.contains("playing") ? "⏸" : "▶";
+};
+dom.musicVol.addEventListener("input",e=>{
+  const v = e.target.value;
+  e.target.style.setProperty("--p", v+"%");
+  state.volume = v/100;
+  saveState();
+  setAmbVolume(state.volume);
+});
+
+/* ============ TOAST ============ */
+function toast(icon, txt){
+  const w = document.getElementById("toastWrap");
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<span class="icon">${icon}</span><span>${txt}</span>`;
+  w.appendChild(t);
+  setTimeout(()=>t.remove(), 3200);
+}
+function pickArr(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function quote(){return pickArr(QUOTES)}
+
+/* ============ 鼓励台词浮层 ============ */
+function showQuote(text, dur=4200){
+  let el = document.getElementById("quoteBanner");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "quoteBanner";
+    el.className = "quote-banner";
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove("show"), dur);
+}
+/* 自动轮播鼓励台词 (每 90s, 仅在打坐中) */
+setInterval(()=>{
+  if(timer.state === "work" && Math.random() < 0.5){
+    const line = pickArr(BANTER);
+    showQuote(line, 4000);
+    // 不朗读 太吵
+  }
+}, 90000);
+
+/* 点击角色卡片 — 该角色说话 */
+document.addEventListener("click", e=>{
+  const card = e.target.closest(".char");
+  if(!card) return;
+  ensureCtx();
+  const key = card.dataset.key;
+  const c = CHARS.find(x=>x.key===key);
+  if(c && c.lines){
+    const line = pickArr(c.lines);
+    showQuote(c.name + " : " + line, 4500);
+    speak(line);
+  }
+});
+
+/* ============ AUDIO CORE ============ */
+let actx = null;
+function ensureCtx(){
+  if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state === "suspended") actx.resume();
+  return actx;
+}
+
+/* 完成钟声 (Tibetan bell + 余韵) */
+function bell(){
+  try{
+    const c = ensureCtx();
+    const t = c.currentTime;
+    [528, 792, 1056].forEach((f,i)=>{
+      const o = c.createOscillator(); o.type = "sine"; o.frequency.value = f;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18 - i*0.05, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.5 - i*0.3);
+      o.connect(g).connect(c.destination);
+      o.start(t); o.stop(t + 2.8);
+    });
+  }catch(_){}
+}
+
+/* ============ TTS 语音播报 ============ */
+let speechVoice = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  // 优先中文女声
+  return vs.find(v=>/zh-CN|zh_CN|cmn/i.test(v.lang) && /female|女|xiaoxiao|yunyang|huihui|tingting/i.test(v.name))
+      || vs.find(v=>/zh-CN|zh_CN|cmn/i.test(v.lang))
+      || vs.find(v=>/zh/i.test(v.lang))
+      || null;
+}
+if("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged = ()=>{ speechVoice = pickVoice(); };
+  setTimeout(()=>{ speechVoice = pickVoice(); }, 200);
+}
+let ttsOn = true;
+function speak(text, opts={}){
+  if(!ttsOn || !text) return;
+  try{
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ""));
+    u.lang = "zh-CN";
+    u.rate = opts.rate ?? 0.95;
+    u.pitch = opts.pitch ?? 1.05;
+    u.volume = opts.volume ?? 0.95;
+    if(speechVoice) u.voice = speechVoice;
+    speechSynthesis.speak(u);
+  }catch(_){}
+}
+
+/* ============ 环境音合成 (WebAudio) ============ */
+const ambNodes = {}; // {key: {nodes:[], stop:()=>{}}}
+
+function makeNoise(c, type="white", durSec=2){
+  // type: white | pink | brown
+  const sr = c.sampleRate;
+  const len = sr * durSec;
+  const buf = c.createBuffer(1, len, sr);
+  const d = buf.getChannelData(0);
+  if(type === "white"){
+    for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+  } else if(type === "pink"){
+    let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(let i=0;i<len;i++){
+      const w = Math.random()*2-1;
+      b0 = 0.99886*b0 + w*0.0555179;
+      b1 = 0.99332*b1 + w*0.0750759;
+      b2 = 0.96900*b2 + w*0.1538520;
+      b3 = 0.86650*b3 + w*0.3104856;
+      b4 = 0.55000*b4 + w*0.5329522;
+      b5 = -0.7616*b5 - w*0.0168980;
+      d[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11;
+      b6 = w*0.115926;
+    }
+  } else {
+    let last = 0;
+    for(let i=0;i<len;i++){
+      const w = Math.random()*2-1;
+      last = (last + 0.02*w) / 1.02;
+      d[i] = last * 3.5;
+    }
+  }
+  const src = c.createBufferSource();
+  src.buffer = buf; src.loop = true;
+  return src;
+}
+
+function ambStart(key){
+  if(ambNodes[key]) return;
+  const c = ensureCtx();
+  const out = c.createGain(); out.gain.value = 0;
+  out.gain.linearRampToValueAtTime(state.volume*0.8, c.currentTime + 1.0);
+  out.connect(c.destination);
+  const cleanup = [];
+  const reg = (n)=>cleanup.push(n);
+
+  if(key === "rain"){
+    const n = makeNoise(c, "pink", 4);
+    const lp = c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2400; lp.Q.value=0.7;
+    const hp = c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=300;
+    n.connect(hp).connect(lp).connect(out);
+    n.start(); reg(n);
+    // 偶尔的雨滴
+    const dropInt = setInterval(()=>{
+      if(!ambNodes[key]) return;
+      const t = c.currentTime;
+      const o = c.createOscillator(); o.type="sine"; o.frequency.value = 1500 + Math.random()*1500;
+      const g = c.createGain(); g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.08);
+      o.connect(g).connect(out); o.start(t); o.stop(t+0.1);
+    }, 180);
+    cleanup.push({stop:()=>clearInterval(dropInt)});
+  }
+  else if(key === "thunder"){
+    const tick = ()=>{
+      if(!ambNodes[key]) return;
+      const t = c.currentTime;
+      const n = makeNoise(c, "brown", 3);
+      const lp = c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=200;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.45, t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.05, t+0.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+2.5);
+      n.connect(lp).connect(g).connect(out);
+      n.start(t); n.stop(t+2.7);
+      setTimeout(tick, 4500 + Math.random()*7500);
+    };
+    setTimeout(tick, 500);
+  }
+  else if(key === "wind"){
+    const n = makeNoise(c, "brown", 4);
+    const bp = c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=550; bp.Q.value=1.4;
+    n.connect(bp).connect(out);
+    n.start(); reg(n);
+    // LFO 让风有起伏
+    const lfo = c.createOscillator(); lfo.frequency.value = 0.18;
+    const lfoG = c.createGain(); lfoG.gain.value = 450;
+    lfo.connect(lfoG).connect(bp.frequency);
+    lfo.start(); reg(lfo);
+  }
+  else if(key === "birds"){
+    const tick = ()=>{
+      if(!ambNodes[key]) return;
+      const t = c.currentTime;
+      const chirps = 2 + Math.floor(Math.random()*4);
+      for(let i=0;i<chirps;i++){
+        const o = c.createOscillator(); o.type="sine";
+        const f0 = 1800 + Math.random()*2200;
+        const f1 = f0 + (Math.random()-0.5)*1200;
+        o.frequency.setValueAtTime(f0, t + i*0.12);
+        o.frequency.exponentialRampToValueAtTime(Math.max(800,f1), t + i*0.12 + 0.08);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t + i*0.12);
+        g.gain.exponentialRampToValueAtTime(0.15, t + i*0.12 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i*0.12 + 0.12);
+        o.connect(g).connect(out);
+        o.start(t + i*0.12); o.stop(t + i*0.12 + 0.13);
+      }
+      setTimeout(tick, 1200 + Math.random()*2500);
+    };
+    setTimeout(tick, 300);
+  }
+  else if(key === "insects"){
+    const tick = ()=>{
+      if(!ambNodes[key]) return;
+      const t = c.currentTime;
+      const o = c.createOscillator(); o.type="square";
+      o.frequency.value = 4500 + Math.random()*1500;
+      const g = c.createGain();
+      // 蝉鸣式的快速颤动
+      const env = 0.08;
+      for(let i=0;i<14;i++){
+        g.gain.setValueAtTime(0.0001, t + i*0.04);
+        g.gain.exponentialRampToValueAtTime(env, t + i*0.04 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i*0.04 + 0.04);
+      }
+      o.connect(g).connect(out); o.start(t); o.stop(t + 0.6);
+      setTimeout(tick, 800 + Math.random()*1500);
+    };
+    setTimeout(tick, 200);
+  }
+  else if(key === "music"){
+    // 古筝拨弦合成 - 五声音阶随机
+    const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+    const tick = ()=>{
+      if(!ambNodes[key]) return;
+      const t = c.currentTime;
+      const f = scale[Math.floor(Math.random()*scale.length)];
+      [1,2,3].forEach((h,i)=>{
+        const o = c.createOscillator(); o.type="triangle"; o.frequency.value = f*h;
+        const g = c.createGain();
+        const amp = 0.18/h;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(amp, t + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4 - h*0.4);
+        o.connect(g).connect(out); o.start(t); o.stop(t + 2.6);
+      });
+      setTimeout(tick, 900 + Math.random()*1200);
+    };
+    setTimeout(tick, 300);
+  }
+
+  ambNodes[key] = {
+    out,
+    stop(){
+      try{ out.gain.cancelScheduledValues(c.currentTime); out.gain.linearRampToValueAtTime(0, c.currentTime + 0.4); }catch(_){}
+      cleanup.forEach(n=>{ try{ n.stop ? n.stop() : null; }catch(_){} });
+      setTimeout(()=>{ try{ out.disconnect(); }catch(_){} }, 500);
+    }
+  };
+}
+
+function ambStop(key){
+  if(!ambNodes[key]) return;
+  ambNodes[key].stop();
+  delete ambNodes[key];
+}
+
+function setAmbVolume(v){
+  Object.values(ambNodes).forEach(n=>{
+    try{ n.out.gain.linearRampToValueAtTime(v*0.8, ensureCtx().currentTime + 0.1); }catch(_){}
+  });
+}
+
+/* ============ INIT ============ */
+renderTodayBar();
+refreshStats();
+renderTodos();
+updateTimerUI();
+dom.musicVol.style.setProperty("--p", (state.volume*100)+"%");
+dom.musicVol.value = state.volume*100;
+
+ttsOn = (localStorage.getItem("xiu_tts") ?? "1") === "1";
+const ttsBtn = document.getElementById("ttsBtn");
+function syncTtsBtn(){ ttsBtn.textContent = ttsOn ? "🔊" : "🔇"; ttsBtn.classList.toggle("off", !ttsOn); }
+syncTtsBtn();
+ttsBtn.onclick = ()=>{
+  ttsOn = !ttsOn;
+  localStorage.setItem("xiu_tts", ttsOn ? "1" : "0");
+  syncTtsBtn();
+  if(ttsOn){ speak("语音已开启"); }
+  else { try{ speechSynthesis.cancel(); }catch(_){} }
+};
+
+window.addEventListener("load", ()=>{
+  setTimeout(()=>{
+    showQuote("欢迎入山门 · 道友请打坐", 3500);
+  }, 600);
+});
+</script>
+</body>
+</html>

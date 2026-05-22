@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Claude Code local config
+.claude/
+
+# Local-only user data
+user_music/
+voices/
+
+# Backups
+*_backup.html
+*.bak
+*.tmp

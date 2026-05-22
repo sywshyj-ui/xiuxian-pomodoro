@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>修炼炉鼎 · 预览</title>
+<style>
+  body{margin:0;padding:30px;background:#0d0a07;font-family:"STKaiti","KaiTi","楷体",serif;color:#e8d9b8;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .note{max-width:560px;font-size:13px;color:#a8956c;text-align:center;line-height:1.7}
+  .win{width:520px;background:#1a1410;border:1px solid #d4a04c;border-radius:6px;box-shadow:0 0 40px rgba(212,160,76,0.15);padding:20px 0}
+  h1{font-size:26px;color:#d4a04c;text-align:center;margin:8px 0 4px;font-weight:bold}
+  .realm{text-align:center;font-size:15px;margin-bottom:18px}
+  .timer{margin:0 24px;background:#241a14;border:2px solid #d4a04c;border-radius:4px;text-align:center;padding:18px 0}
+  .time-num{font-family:Consolas,monospace;font-size:64px;font-weight:bold;color:#d4a04c;letter-spacing:4px}
+  .phase{font-size:15px;color:#d4a04c;margin-top:8px;letter-spacing:8px}
+  .cfg{display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:13px;align-items:center}
+  .cfg input{background:#241a14;color:#e8d9b8;border:1px solid #4a3a28;width:48px;padding:3px;text-align:center;font-family:Consolas}
+  .btns{display:flex;justify-content:center;gap:14px;margin-top:14px}
+  button{padding:8px 22px;border:none;border-radius:3px;color:white;font-size:14px;font-family:inherit;font-weight:bold;cursor:default;letter-spacing:4px}
+  .b-start{background:#6e8b3d}.b-pause{background:#7a6240}.b-reset{background:#a23b2e}
+  fieldset{margin:14px 24px;border:1px solid #4a3a28;border-radius:3px;padding:8px 14px 12px}
+  legend{color:#d4a04c;font-weight:bold;padding:0 8px;letter-spacing:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+  .row label{display:flex;align-items:center;gap:6px}
+  .chk{width:14px;height:14px;border:1px solid #d4a04c;background:#241a14;display:inline-block;text-align:center;line-height:12px;color:#d4a04c;font-size:11px}
+  .slider{width:110px;height:4px;background:#241a14;border-radius:2px;position:relative}
+  .slider::after{content:"";position:absolute;left:50%;top:-3px;width:10px;height:10px;background:#d4a04c;border-radius:50%}
+  .stat{text-align:center;margin-top:14px;font-size:14px}
+  .quote{text-align:center;color:#a8956c;font-style:italic;font-size:13px;margin:10px 24px 14px}
+  .shot-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .label{font-size:12px;color:#7a6f5a;text-align:center;margin-top:6px}
+  .running .time-num{color:#d4a04c;animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.7}}
+  .running .phase{color:#6e8b3d}
+  .toast{position:relative;width:240px;background:#d4a04c;color:#1a1410;padding:8px 12px;border-radius:3px;font-size:12px;margin:12px auto 0;text-align:center}
+  .toast b{font-size:14px;display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div class="note">这是 <b style="color:#d4a04c">凡人修仙传 · 修炼炉鼎</b> 的界面预览。下面分别是「待命」和「打坐中」两种状态。真实程序请在本机运行 <code style="color:#d4a04c">pomodoro.py</code>。</div>
+
+<div class="shot-row">
+
+  <div>
+    <div class="win">
+      <h1>✦ 修 炼 炉 鼎 ✦</h1>
+      <div class="realm">当前境界:筑基初期 &nbsp;&nbsp; 距「筑基中期」还需 14 次打坐</div>
+      <div class="timer">
+        <div class="time-num">25:00</div>
+        <div class="phase" style="color:#e8d9b8;letter-spacing:6px">待 命 中</div>
+      </div>
+      <div class="cfg">
+        <span>打坐(分)</span><input value="25">
+        <span>调息(分)</span><input value="5">
+      </div>
+      <div class="btns">
+        <button class="b-start">入 定</button>
+        <button class="b-pause" style="opacity:.5">止 念</button>
+        <button class="b-reset">出 关</button>
+      </div>
+      <fieldset>
+        <legend>道 音</legend>
+        <div class="grid">
+          <div class="row"><label><span class="chk"></span>下雨</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk"></span>打雷</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk"></span>大风</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk">✓</span>鸟叫</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk">✓</span>虫鸣</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk">✓</span>轻音乐</label><div class="slider"></div></div>
+        </div>
+      </fieldset>
+      <div class="stat">今日修炼:3 次 &nbsp;&nbsp; 累计:26 次</div>
+      <div class="quote">—— 天道无情,大道有常。—— 韩立 ——</div>
+    </div>
+    <div class="label">▲ 待命 / 配置阶段</div>
+  </div>
+
+  <div>
+    <div class="win running">
+      <h1>✦ 修 炼 炉 鼎 ✦</h1>
+      <div class="realm">当前境界:筑基初期 &nbsp;&nbsp; 距「筑基中期」还需 14 次打坐</div>
+      <div class="timer">
+        <div class="time-num">18:42</div>
+        <div class="phase">✦ 打 坐 修 炼 ✦</div>
+      </div>
+      <div class="cfg">
+        <span>打坐(分)</span><input value="25">
+        <span>调息(分)</span><input value="5">
+      </div>
+      <div class="btns">
+        <button class="b-start" style="opacity:.5">入 定</button>
+        <button class="b-pause">止 念</button>
+        <button class="b-reset">出 关</button>
+      </div>
+      <fieldset>
+        <legend>道 音</legend>
+        <div class="grid">
+          <div class="row"><label><span class="chk">✓</span>下雨</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk"></span>打雷</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk"></span>大风</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk">✓</span>鸟叫</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk">✓</span>虫鸣</label><div class="slider"></div></div>
+          <div class="row"><label><span class="chk">✓</span>轻音乐</label><div class="slider"></div></div>
+        </div>
+      </fieldset>
+      <div class="toast"><b>一柱香已尽</b>金丹增辉,且去调息片刻。</div>
+      <div class="stat">今日修炼:3 次 &nbsp;&nbsp; 累计:26 次</div>
+      <div class="quote">—— 心若坚定,纵世间百劫,亦能从容渡之。 ——</div>
+    </div>
+    <div class="label">▲ 打坐中(带 Toast 通知)</div>
+  </div>
+
+</div>
+
+<div class="note" style="margin-top:8px">
+配色:深古铜底 <span style="color:#1a1410;background:#fff;padding:0 4px">#1a1410</span> · 鎏金描边 <span style="color:#d4a04c">#d4a04c</span> · 墨绿(调息)<span style="color:#6e8b3d">#6e8b3d</span> · 朱砂(出关)<span style="color:#a23b2e">#a23b2e</span><br>
+字体在 Windows 上会自动用 <b>STKaiti / 楷体</b>,营造道家典籍感。
+</div>
+
+</body>
+</html>
