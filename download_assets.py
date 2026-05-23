@@ -28,12 +28,12 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
 TREASURES = [
-    ("qingzhu_fengjian", "青竹蜂剑", "凡人修仙传 青竹蜂云剑 动画"),
-    ("xiaolv_ping",      "小绿瓶",   "凡人修仙传 小绿瓶 动画"),
-    ("xuantian_jian",    "玄天斩灵剑", "凡人修仙传 玄天斩灵剑 动画"),
-    ("ziluo_yan",        "紫罗极焰", "凡人修仙传 紫罗极焰 动画"),
-    ("leiyun_fan",       "雷云幡",   "凡人修仙传 雷云幡 动画"),
-    ("xuanyin_qi",       "玄阴罡气", "凡人修仙传 玄阴罡气 动画"),
+    ("qingzhu_fengjian", "青竹蜂剑", "玄幻 飞剑 青竹色 蜂群 道具 单品 高清 特写"),
+    ("xiaolv_ping",      "小绿瓶",   "玄幻 翠绿玉瓶 法器 道具 特写 单品"),
+    ("xuantian_jian",    "玄天斩灵剑", "玄幻 黑色长剑 邪剑 道具 黑刃 单品 特写"),
+    ("ziluo_yan",        "紫罗极焰", "紫色火焰 特写 抽象 紫色火苗 高清 桌面壁纸"),
+    ("leiyun_fan",       "雷云幡",   "玄幻 蓝色法幡 幡旗 雷电纹 法宝道具 单品 特写"),
+    ("xuanyin_qi",       "玄阴罡气", "黑色雾气 漩涡 黑烟 特写 抽象 桌面壁纸"),
 ]
 
 # 道音: (key, 显示名, 搜索词)
